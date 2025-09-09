@@ -1,0 +1,38 @@
+{
+  "name": "project_camp_backend",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/veenayaksirohi/Project_Camp_Backend#readme",
+  "bugs": {
+    "url": "https://github.com/veenayaksirohi/Project_Camp_Backend/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/veenayaksirohi/Project_Camp_Backend.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"**/*.{js,ts,json,md}\"",
+    "dev": "node --watch server.js"
+  },
+  "devDependencies": {
+    "eslint": "^9.35.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-node": "^11.1.0",
+    "eslint-plugin-prettier": "^5.5.4",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.6",
+    "prettier": "^3.6.2"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "mongoose": "^8.18.0"
+  }
+}

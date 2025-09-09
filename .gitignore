@@ -1,0 +1,45 @@
+# Node modules
+node_modules/
+
+# Environment variables and secrets
+.env
+
+# Optional log files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build artifacts and runtime files
+dist/
+build/
+tmp/
+temp/
+coverage/
+.cache/
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Optional IDE/editor folders
+.vscode/
+.idea/
+*.swp
+
+# Miscellaneous
+*.pid
+*.seed
+
+# Dependency lock files (if using only npm or only yarn, keep one)
+# package-lock.json     # include this if you want deterministic installs
+# yarn.lock            # exclude if not using yarn
+
+# Docker artifacts (optional)
+docker-compose*.yml
+
+# Optional test output
+test-output/
+
+.gitkeep
