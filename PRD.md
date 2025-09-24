@@ -152,6 +152,106 @@ Project Camp Backend is a RESTful API service designed to support collaborative 
 - `in_progress` - Task currently being worked on
 - `done` - Task completed
 
+### 4.4 Model Schemas (Mongoose)
+
+Below are concise schema summaries for the core Mongoose models used by the API. These are derived from the source model files and are intended for product and API documentation.
+
+#### User
+
+Fields:
+
+- _id: ObjectId (auto)
+- avatar: { url: String, localPath: String } (defaults)
+- username: String (required, unique, lowercase, trimmed, indexed)
+- email: String (required, unique, lowercase, trimmed)
+- fullName: String
+- password: String (required, hashed via pre-save hook)
+- isEmailVerified: Boolean (default: false)
+- refreshToken: String
+- forgotPasswordToken: String (hashed)
+- forgotPasswordExpiry: Date
+- emailVerificationToken: String (hashed)
+- emailVerificationExpiry: Date
+
+Timestamps: createdAt, updatedAt
+
+Notes: password is hashed with bcrypt in a pre-save hook; model exposes helper methods for token generation and password comparison.
+
+
+#### Project
+
+Fields:
+
+- _id: ObjectId (auto)
+- name: String (required, unique, trimmed)
+- description: String
+- createdBy: ObjectId -> User (required)
+
+Timestamps: createdAt, updatedAt
+
+Indexes: unique on name
+
+
+#### ProjectMember
+
+Fields:
+
+- _id: ObjectId (auto)
+- user: ObjectId -> User (required)
+- project: ObjectId -> Project (required)
+- role: String (enum: admin | project_admin | member, default: member)
+
+Timestamps: createdAt, updatedAt
+
+Notes: used to enforce project-level RBAC and to list members.
+
+
+#### Task
+
+Fields:
+
+- _id: ObjectId (auto)
+- title: String (required, trimmed)
+- description: String
+- project: ObjectId -> Project (required)
+- assignedTo: ObjectId -> User (nullable)
+- assignedBy: ObjectId -> User (nullable)
+- status: String (enum: todo | in_progress | done, default: todo)
+- attachments: Array of { url: String, mimetype: String, size: Number }
+
+Timestamps: createdAt, updatedAt
+
+Notes: attachments are stored as metadata and files are served from the public directory.
+
+
+#### Subtask
+
+Fields:
+
+- _id: ObjectId (auto)
+- title: String (required, trimmed)
+- task: ObjectId -> Task (required)
+- isCompleted: Boolean (default: false)
+- createdBy: ObjectId -> User (required)
+
+Timestamps: createdAt, updatedAt
+
+Notes: subtasks are separate documents linked to tasks for fine-grained tracking.
+
+
+#### ProjectNote
+
+Fields:
+
+- _id: ObjectId (auto)
+- project: ObjectId -> Project (required)
+- createdBy: ObjectId -> User (required)
+- content: String (required)
+
+Timestamps: createdAt, updatedAt
+
+Notes: notes are simple text records attached to a project; CRUD follows role-based rules in this PRD.
+
 ### 5. Security Features
 
 - JWT-based authentication with refresh tokens

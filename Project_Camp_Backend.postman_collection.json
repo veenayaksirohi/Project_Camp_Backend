@@ -1,0 +1,503 @@
+{
+	"info": {
+		"_postman_id": "ef8717d8-2678-46f9-ae7e-4161a1897b74",
+		"name": "Project_Camp_Backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "47706096",
+		"_collection_link": "https://veenayaksirohi1-274020.postman.co/workspace/veenayak-sirohi's-Workspace~ecf1ea02-948b-48d6-8182-fef50516718f/collection/47706096-ef8717d8-2678-46f9-ae7e-4161a1897b74?action=share&source=collection_link&creator=47706096"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "register",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "username",
+									"value": "dev_campq",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "newmember@example.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "StrongPass!1",
+									"type": "text"
+								},
+								{
+									"key": "fullName",
+									"value": "Devin Camp",
+									"type": "text"
+								},
+								{
+									"key": "avatar",
+									"type": "file",
+									"src": "/C:/Users/veena/OneDrive/Pictures/Screenshot (2).png"
+								}
+							]
+						},
+						"url": "{{baseURL}}/api/v1/auth/register"
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"dev.camp25@example.com\",\r\n    \"password\": \"StrongPass!1\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{baseURL}}/api/v1/auth/login"
+					},
+					"response": []
+				},
+				{
+					"name": "logout",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": "{{baseURL}}/api/v1/auth/logout"
+					},
+					"response": []
+				},
+				{
+					"name": "resend-email-verification",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": "{{baseURL}}/api/v1/auth/resend-email-verification"
+					},
+					"response": []
+				},
+				{
+					"name": "refresh-token",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": "{{baseURL}}/api/v1/auth/refresh-token"
+					},
+					"response": []
+				},
+				{
+					"name": "change-password",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"currentPassword\": \"StrongPass!1\",\r\n  \"newPassword\": \"NewStrong!2\",\r\n  \"confirmPassword\": \"NewStrong!2\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{baseURL}}/api/v1/auth/change-password"
+					},
+					"response": []
+				},
+				{
+					"name": "forgot-password",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"veenayak@gmail.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{baseURL}}/api/v1/auth/forgot-password"
+					},
+					"response": []
+				},
+				{
+					"name": "reset-password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"newPassword\": \"NewStrongPass!2\",\r\n  \"confirmPassword\": \"NewStrongPass!2\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:5000/api/v1/auth/reset-password/1fc7240414142018cfb2ac272559b184f09699cb"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Project",
+			"item": [
+				{
+					"name": "createProject",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Project Camp Backend2\",\r\n  \"description\": \"A RESTful API for collaborative project management.\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{baseURL}}/api/v1/projects/"
+					},
+					"response": []
+				},
+				{
+					"name": "getProjects",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Project Camp Backend\",\r\n  \"description\": \"A RESTful API for collaborative project management.\"\r\n}\r\n"
+						},
+						"url": "{{baseURL}}/api/v1/projects/"
+					},
+					"response": []
+				},
+				{
+					"name": "GetProjectDetails",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{baseURL}}/api/v1/projects/68d16123dc5e6e570067bfec"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Project",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Project Camp 1Backend\",\r\n  \"description\": \"A RESTful API for collaborative project management.\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{baseURL}}/api/v1/projects/68d16123dc5e6e570067bfec"
+					},
+					"response": []
+				},
+				{
+					"name": "delete project",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "{{baseURL}}/api/v1/projects/68d16123dc5e6e570067bfec"
+					},
+					"response": []
+				},
+				{
+					"name": "List Project Members",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseURL}}/api/v1/projects/68d16123dc5e6e570067bfec/members"
+					},
+					"response": []
+				},
+				{
+					"name": "Add Project Member",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userId\": \"68c93b7644a8a46f7e65336e\",\r\n  \"role\": \"member\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{baseURL}}/api/v1/projects/68d16123dc5e6e570067bfec/members"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Project Member Role",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"role\": \"project_admin\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{baseURL}}/api/v1/projects/68d16123dc5e6e570067bfec/members/68ca92e5b93b3533caa9939f"
+					},
+					"response": []
+				},
+				{
+					"name": "Remove Project Member",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "{{baseURL}}/api/v1/projects/68d16123dc5e6e570067bfec/members/68ca92e5b93b3533caa9939f"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Task",
+			"item": [
+				{
+					"name": "List Project Tasks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseURL}}/api/v1/tasks/68d16123dc5e6e570067bfec"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Project Task",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"title\": \"New Task Title\",\r\n  \"description\": \"Task description (optional)\",\r\n  \"assignedTo\": \"68c426e506c1cc976ff03d7a\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{baseURL}}/api/v1/tasks/68d16123dc5e6e570067bfec"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Task Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseURL}}/api/v1/tasks/68d16123dc5e6e570067bfec/t/68d2baaaf6eb76e9f95223ff"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Task",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"title\": \"Updated Task Title\",\r\n  \"description\": \"Updated task description\",\r\n  \"status\": \"in_progress\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{baseURL}}/api/v1/tasks/68d16123dc5e6e570067bfec/t/68d2bb60f6eb76e9f9522406"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Task",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "{{baseURL}}/api/v1/tasks/68d16123dc5e6e570067bfec/t/68d2bbe191fc8f7b1eaf002d"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Subtask",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"title\": \"New Subtask Title\",\r\n  \"isCompleted\": false\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{baseURL}}/api/v1/tasks/68d16123dc5e6e570067bfec/t/68d2baaaf6eb76e9f95223ff/subtasks"
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"title\": \"Updated Subtask Title\",\r\n  \"isCompleted\": true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{baseURL}}/api/v1/tasks/68d16123dc5e6e570067bfec/t/68d2bb60f6eb76e9f9522406"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Subtask",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "{{baseURL}}/api/v1/tasks/68d16123dc5e6e570067bfec/st/68d2bb60f6eb76e9f9522406"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Notes",
+			"item": [
+				{
+					"name": "List Project Notes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseURL}}/api/v1/notes/68d16123dc5e6e570067bfec"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Project Note",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"content\": \"This is a project note with important information about the project setup and requirements.\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{baseURL}}/api/v1/notes/68d16123dc5e6e570067bfec"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Note Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseURL}}/api/v1/notes/68d16123dc5e6e570067bfec/n/68d2baaaf6eb76e9f95223ff"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Project Note",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"content\": \"Updated project note with revised information and additional details.\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{baseURL}}/api/v1/notes/68d16123dc5e6e570067bfec/n/68d2baaaf6eb76e9f95223ff"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Project Note",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "{{baseURL}}/api/v1/notes/68d16123dc5e6e570067bfec/n/68d2baaaf6eb76e9f95223ff"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "http://localhost:5000",
+			"type": "default"
+		}
+	]
+}
